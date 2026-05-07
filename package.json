@@ -1,0 +1,12 @@
+{
+    "name": "modern-document-viewer",
+    "version": "1.0.0",
+    "scripts": {
+        "build": "weweb build",
+        "serve": "weweb serve"
+    },
+    "dependencies": {
+        "marked": "17.0.5",
+        "pdfjs-dist": "5.6.205"
+    }
+}
