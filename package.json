@@ -17,6 +17,6 @@
     "pdfjs-dist": "5.6.205"
   },
   "devDependencies": {
-    "@weweb/cli": "latest"
+    "@weweb/cli": "^3.8.13"
   }
 }
