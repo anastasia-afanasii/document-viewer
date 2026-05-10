@@ -33,7 +33,7 @@ export default {
           { value: "json",       label: "JSON" },
           { value: "markdown",   label: "Markdown (.md)" },
           { value: "word",       label: "Word (.doc / .docx / .docm / .dotx / .dotm / .odt)" },
-          { value: "powerpoint", label: "PowerPoint (.ppt / .pptx / .pptm / .odp)" },
+          { value: "powerpoint", label: "PowerPoint (.ppt / .pptx / .pptm / .potx / .potm / .ppsx / .ppsm / .odp)" },
           { value: "text",       label: "Plain Text" },
         ],
       },

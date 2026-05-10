@@ -36,7 +36,7 @@ Inline document viewer for [WeWeb](https://www.weweb.io/) — renders **PDF, ima
 1. Open your WeWeb project → **Editor → Custom code → Add custom element**.
 2. Upload (or paste) these files:
    - [`ww-config.js`](./ww-config.js)
-   - [`wwElement.vue`](./wwElement.vue)
+   - [`src/wwElement.vue`](./src/wwElement.vue)
    - [`AI.md`](./AI.md)
    - [`package.json`](./package.json) (lists the npm dependencies WeWeb will install)
 3. The component depends on:

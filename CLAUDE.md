@@ -5,8 +5,8 @@
 | File | Owns |
 |------|------|
 | `ww-config.js` | Every user-facing property, trigger event, and exposed action declaration |
-| `wwElement.vue` `<template>` | UI structure — toolbar, viewers, states |
-| `wwElement.vue` `<script>` | Vue Composition API logic: p()/pN() prop helpers, computed styles, state, library loaders, format renderers, exposed actions |
+| `src/wwElement.vue` `<template>` | UI structure — toolbar, viewers, states |
+| `src/wwElement.vue` `<script>` | Vue Composition API logic: p()/pN() prop helpers, computed styles, state, library loaders, format renderers, exposed actions |
 | `AI.md` | WeWeb AI assistant documentation — must stay in sync with ww-config.js |
 | `package.json` | npm deps (pdfjs-dist, marked) |
 
@@ -58,51 +58,51 @@ Before touching any file, identify the change type and follow the checklist:
 
 ### Adding a style property (color, size, radius, font...)
 1. `ww-config.js` → add to `properties` with correct `type`, `section: "style"`, `bindable: true`, `defaultValue`
-2. `wwElement.vue` script → add `p()` or `pN()` call near similar properties
-3. `wwElement.vue` script → add or extend the relevant `computed()` style object
-4. `wwElement.vue` template → bind the new style if the element isn't already bound
+2. `src/wwElement.vue` script → add `p()` or `pN()` call near similar properties
+3. `src/wwElement.vue` script → add or extend the relevant `computed()` style object
+4. `src/wwElement.vue` template → bind the new style if the element isn't already bound
 5. `AI.md` → add to the Properties list
 
 ### Adding a settings/feature-toggle property
 1. `ww-config.js` → add to `properties` with `section: "settings"`, `bindable: true`
-2. `wwElement.vue` script → add `p()` or `pN()` call (see note on OnOff below)
-3. `wwElement.vue` template → add `v-if` / `v-show` or conditional logic
+2. `src/wwElement.vue` script → add `p()` or `pN()` call (see note on OnOff below)
+3. `src/wwElement.vue` template → add `v-if` / `v-show` or conditional logic
 4. `AI.md` → add to the Properties list
 
 > **OnOff boolean note:** The component defaults booleans to `true` using `computed(() => props.content?.myProp !== false)` rather than `p("myProp", true)`. Use this pattern for any toggle that should be ON by default, so WeWeb treats an unset prop as enabled.
 
 ### Adding a new document format
 1. `ww-config.js` → add `{ value: "...", label: "..." }` to `documentType.options.options`
-2. `wwElement.vue` script → `resolvedType` computed: add extension → type mapping
-3. `wwElement.vue` script → declare state refs; clear them in `resetState()` ← must exist before step 4
-4. `wwElement.vue` script → add library loader if a new dep is needed
-5. `wwElement.vue` script → add render/parse handler in `loadDocument()`
-6. `wwElement.vue` template → add `<div v-else-if="resolvedType === '...'">` block
+2. `src/wwElement.vue` script → `resolvedType` computed: add extension → type mapping
+3. `src/wwElement.vue` script → declare state refs; clear them in `resetState()` ← must exist before step 4
+4. `src/wwElement.vue` script → add library loader if a new dep is needed
+5. `src/wwElement.vue` script → add render/parse handler in `loadDocument()`
+6. `src/wwElement.vue` template → add `<div v-else-if="resolvedType === '...'">` block
 7. `package.json` → add dep if needed (`npm install`)
 8. `AI.md` → update supported formats list
 
 ### Adding a trigger event
 1. `ww-config.js` → add to `triggerEvents` array with `name`, `label`, `event` shape
-2. `wwElement.vue` script → add `emit("trigger-event", { name: "...", event: {...} })` at the right place
+2. `src/wwElement.vue` script → add `emit("trigger-event", { name: "...", event: {...} })` at the right place
 3. `AI.md` → add to Events list
 
 ### Adding an exposed action
 1. `ww-config.js` → add to `actions` array with `action`, `label`, optional `args`
-2. `wwElement.vue` script → implement the function
-3. `wwElement.vue` script → add to the `expose({})` call at bottom of `setup()`
+2. `src/wwElement.vue` script → implement the function
+3. `src/wwElement.vue` script → add to the `expose({})` call at bottom of `setup()`
 4. `AI.md` → add to Exposed Actions list
 
 ### Style/layout only
-- Touch `wwElement.vue` only (template + `<style>`).
+- Touch `src/wwElement.vue` only (template + `<style>`).
 
 ### Logic bug fix
-- Touch `wwElement.vue` script only unless the bug is in property shape → also fix `ww-config.js`.
+- Touch `src/wwElement.vue` script only unless the bug is in property shape → also fix `ww-config.js`.
 - After fixing, run `code-reviewer` agent.
 
 ### Removing a property
 1. `ww-config.js` → delete the property entry
-2. `wwElement.vue` script → delete the `p()`/`pN()` call and remove from any computed style
-3. `wwElement.vue` template → remove `:style` binding if that style object is now empty
+2. `src/wwElement.vue` script → delete the `p()`/`pN()` call and remove from any computed style
+3. `src/wwElement.vue` template → remove `:style` binding if that style object is now empty
 4. `AI.md` → remove from Properties list
 
 ### Renaming a property key
@@ -116,7 +116,7 @@ Use `/rename-property` skill — it handles all 3 files atomically.
 
 ---
 
-## Key Locations in wwElement.vue
+## Key Locations in src/wwElement.vue
 
 | What | Where |
 |------|-------|
