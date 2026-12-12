@@ -41,14 +41,14 @@
 | Task | Use |
 |------|-----|
 | Add one property | `/add-property` skill |
-| Add a full styled element (6+ props) | `add-style-group` agent |
+| Add a full styled element (6+ props) | `dv-add-style-group` agent |
 | Add a new file format | `/add-format` skill |
 | Add a trigger event or action | `/add-action` skill |
 | Rename a property key | `/rename-property` skill |
-| AI.md is stale | `sync-docs` agent |
-| Check for drift / inconsistencies | `audit-component` agent |
-| After any code change | `code-reviewer` agent |
-| Something renders wrong / won't load | `debug` agent |
+| AI.md is stale | `dv-sync-docs` agent |
+| Check for drift / inconsistencies | `dv-audit-component` agent |
+| After any code change | `dv-code-reviewer` agent |
+| Something renders wrong / won't load | `dv-debug` agent |
 
 ---
 
@@ -97,7 +97,7 @@ Before touching any file, identify the change type and follow the checklist:
 
 ### Logic bug fix
 - Touch `src/wwElement.vue` script only unless the bug is in property shape → also fix `ww-config.js`.
-- After fixing, run `code-reviewer` agent.
+- After fixing, run `dv-code-reviewer` agent.
 
 ### Removing a property
 1. `ww-config.js` → delete the property entry
